@@ -286,4 +286,10 @@
     <string name="cheat_showcase_timer_on">Photo shoot timer stopped: on (tap to turn off)</string>
     <string name="cheats_showcase_timer_enabled">Photo shoot timer stopped</string>
     <string name="cheats_showcase_timer_disabled">Photo shoot timer runs again</string>
+    <string name="option_mods_title">Mods (mods folder)</string>
+    <string name="option_mods_on">On · loads the ones in the mods folder</string>
+    <string name="option_mods_off">Off · original game</string>
+    <string name="launcher_check_mods">Mods: %1$s</string>
+    <string name="launcher_check_mods_off">Mods off in Options (%1$d in the folder)</string>
+    <string name="diagnostics_summary_mods">Mods: %1$s</string>
 </resources>

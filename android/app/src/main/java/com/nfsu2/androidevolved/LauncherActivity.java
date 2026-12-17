@@ -216,6 +216,14 @@ public final class LauncherActivity extends Activity {
         boolean ready = exe && language && region;
         status.setText(!allowed ? getString(R.string.launcher_status_allow_access)
                 : ready ? getString(R.string.launcher_status_game_root) : getString(R.string.launcher_status_copy_files));
+        if (ready) {
+            // The mods folder (GameMods): created with its instructions, its mods listed here.
+            GameMods.prepare();
+            List<String> mods = GameMods.names();
+            if (!mods.isEmpty()) addCheck(GameOptions.get(this, GameOptions.MODS).equals("on")
+                    ? getString(R.string.launcher_check_mods, String.join(", ", mods))
+                    : getString(R.string.launcher_check_mods_off, mods.size()), true, true);
+        }
         play.setEnabled(ready);
         play.setAlpha(ready ? 1f : .45f);
         access.setVisibility(allowed ? View.GONE : View.VISIBLE);
@@ -616,6 +624,8 @@ public final class LauncherActivity extends Activity {
     // ---- Launch ----------------------------------------------------------------------------------------
 
     private void play() {
+        if (suggest64BitApk()) return;
+        if (warnUnsupportedMods()) return;
         if (suggestLighterSettings()) return;
         if (android.os.Process.is64Bit() && GpuDrivers.selected(this) != null) probeDriver(true);
         else launch();
@@ -627,6 +637,39 @@ public final class LauncherActivity extends Activity {
     private static final String[] WEAK_GPU_SOCS = {"MT6855", "MT6765", "MT6762", "MT6768", "MT6769", "MT6785",
             "MT6789", "MT6833", "MT6835", "T606", "T612", "T616", "T618", "UMS9230", "SC9863", "SM6225", "SM4350",
             "SM4450", "SM6115"};
+
+    // A 64-bit phone running the 32-bit APK: slower code and no Turnip/PanVK drivers.
+    // About 40 reports in two weeks came from such phones (Dimensity 7050, Helio G85/G99,
+    // Snapdragon 4 Gen 2). The arm64 APK installs over this one and keeps the saves.
+    // Asked once.
+    // .asi/.dll/.exe files in the mods folder cannot run: the game is the lifted original
+    // executable. Said once for each set of such files.
+    private boolean warnUnsupportedMods() {
+        if (!GameOptions.get(this, GameOptions.MODS).equals("on")) return false;
+        List<String> code = GameMods.unsupported();
+        String key = String.join("|", code);
+        if (code.isEmpty() || key.equals(GameOptions.prefs(this).getString("mods_unsupported_shown", ""))) return false;
+        GameOptions.prefs(this).edit().putString("mods_unsupported_shown", key).apply();
+        new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle("Mods no compatibles")
+                .setMessage(String.format("Estos archivos de la carpeta mods son programas (.asi, .dll o .exe) y no pueden funcionar en Android: el juego es una traducción del ejecutable original. Se ignoran. Los mods de datos (coches, texturas, vinilos...) sí funcionan.\n\n%s", String.join("\n", code)))
+                .setPositiveButton("Jugar así", (dialog, which) -> play())
+                .show();
+        return true;
+    }
+
+    private boolean suggest64BitApk() {
+        if (android.os.Process.is64Bit() || Build.SUPPORTED_64_BIT_ABIS.length == 0
+                || GameOptions.prefs(this).getBoolean("abi_asked", false)) return false;
+        GameOptions.prefs(this).edit().putBoolean("abi_asked", true).apply();
+        new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+                .setTitle("Versión de 64 bits disponible")
+                .setMessage("Tu teléfono es de 64 bits, pero tienes instalado el APK de 32 bits (armeabi-v7a). El APK arm64 va más rápido y admite drivers Turnip y PanVK. Se instala encima de esta versión y conserva tus partidas y ajustes.")
+                .setPositiveButton("Descargar arm64", (dialog, which) -> openUrl(Uri.parse(ReleaseUpdates.LATEST_PAGE)))
+                .setNegativeButton("Jugar así", (dialog, which) -> play())
+                .show();
+        return true;
+    }
 
     private boolean suggestLighterSettings() {
         if (Build.VERSION.SDK_INT < 31 || GameOptions.prefs(this).getBoolean("light_settings_asked", false)) return false;
@@ -667,6 +710,7 @@ public final class LauncherActivity extends Activity {
                 .putExtra("frameCap", Integer.parseInt(GameOptions.get(this, GameOptions.FPS)))
                 .putExtra("widescreen", GameOptions.get(this, GameOptions.WIDESCREEN))
                 .putExtra("skipIntro", GameOptions.get(this, GameOptions.INTRO).equals("skip"))
+                .putExtra("mods", GameOptions.get(this, GameOptions.MODS).equals("on"))
                 .putExtra("minimapTop", GameOptions.get(this, GameOptions.MINIMAP).equals("top"))
                 .putExtra("tachometer", GameOptions.tachometerPosition(this))
                 .putExtra("consolePad", GameOptions.get(this, GameOptions.PAD_LAYOUT).equals("console"))

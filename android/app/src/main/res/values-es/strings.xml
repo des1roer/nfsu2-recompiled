@@ -286,4 +286,10 @@
     <string name="cheat_showcase_timer_on">Temporizador de sesión de fotos detenido: activado (toca para desactivar)</string>
     <string name="cheats_showcase_timer_enabled">Temporizador de sesión de fotos detenido</string>
     <string name="cheats_showcase_timer_disabled">El temporizador de sesión de fotos vuelve a correr</string>
+    <string name="option_mods_title">Mods (carpeta mods)</string>
+    <string name="option_mods_on">Activados · se cargan los de la carpeta mods</string>
+    <string name="option_mods_off">Desactivados · juego original</string>
+    <string name="launcher_check_mods">Mods: %1$s</string>
+    <string name="launcher_check_mods_off">Mods desactivados en Opciones (%1$d en la carpeta)</string>
+    <string name="diagnostics_summary_mods">Mods: %1$s</string>
 </resources>

@@ -67,7 +67,8 @@ final class Diagnostics {
                 + "\n" + context.getString(R.string.diagnostics_summary_phone, Build.MANUFACTURER, Build.MODEL)
                 + "\n" + context.getString(R.string.diagnostics_summary_android, Build.VERSION.RELEASE, Build.VERSION.SDK_INT)
                 + "\n" + context.getString(R.string.diagnostics_summary_soc, Build.VERSION.SDK_INT >= 31 ? Build.SOC_MANUFACTURER + " " + Build.SOC_MODEL : Build.HARDWARE)
-                + "\n" + context.getString(R.string.diagnostics_summary_vulkan_driver, driver == null ? context.getString(R.string.system_driver) : driver.name) + "\n";
+                + "\n" + context.getString(R.string.diagnostics_summary_vulkan_driver, driver == null ? context.getString(R.string.system_driver) : driver.name)
+                + "\n" + context.getString(R.string.diagnostics_summary_mods, GameMods.describe(GameOptions.get(context, GameOptions.MODS).equals("on"))) + "\n";
     }
 
     static File createReport(Context context) throws Exception {

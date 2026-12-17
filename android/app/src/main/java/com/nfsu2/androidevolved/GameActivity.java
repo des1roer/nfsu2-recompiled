@@ -182,6 +182,7 @@ public final class GameActivity extends NativeActivity {
     private static native void nativeSetFreezeShowcaseTimer(boolean enabled);
     private static native boolean nativeFreezeShowcaseTimer();
     private static native void nativeActivateCheat(String code);
+    private static native void nativeMods(boolean enabled);
     private static native void nativeOnlineServer(String host);
     private static native void nativeGamepadConnected(boolean connected);
     private static native void nativeGamepadDevices(int[] ids);
@@ -391,6 +392,7 @@ public final class GameActivity extends NativeActivity {
         nativeWidescreen(widescreen.equals("on"));
         nativeMinimapRelocate(widescreen.equals("off_minimap"));
         nativeSkipIntro(launch.getBooleanExtra("skipIntro", GameOptions.get(this, GameOptions.INTRO).equals("skip")));
+        nativeMods(launch.getBooleanExtra("mods", GameOptions.get(this, GameOptions.MODS).equals("on")));
         String server = launch.getStringExtra("onlineServer");
         nativeOnlineServer(GameOptions.validServer(server) ? server : GameOptions.onlineServer(this));
         minimapTop = launch.getBooleanExtra("minimapTop", GameOptions.get(this, GameOptions.MINIMAP).equals("top"));

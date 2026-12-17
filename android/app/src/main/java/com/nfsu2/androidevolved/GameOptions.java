@@ -38,7 +38,7 @@ final class GameOptions {
     }
 
     static final String RESOLUTION = "resolution", FPS = "fps", WIDESCREEN = "widescreen", LATENCY = "latency",
-            TEXTURES = "textures", MINIMAP = "minimap", LANGUAGE = "language", REGION = "region", FPS_OVERLAY = "fps_overlay", TACHOMETER = "tachometer", PAD_LAYOUT = "pad_layout", INTRO = "intro";
+            TEXTURES = "textures", MINIMAP = "minimap", LANGUAGE = "language", REGION = "region", FPS_OVERLAY = "fps_overlay", TACHOMETER = "tachometer", PAD_LAYOUT = "pad_layout", INTRO = "intro", MODS = "mods";
 
     static final Option[] ALL = {
             new Option(RESOLUTION, R.string.option_resolution_title, "75",
@@ -76,6 +76,9 @@ final class GameOptions {
                     new String[] {"off", "fps", "full"},
                     new int[] {R.string.option_fps_overlay_off, R.string.option_fps_overlay_fps,
                             R.string.option_fps_overlay_full}),
+            new Option(MODS, R.string.option_mods_title, "on",
+                    new String[] {"on", "off"},
+                    new int[] {R.string.option_mods_on, R.string.option_mods_off}),
     };
 
     /** 0 original, 1 raised, 2 mid-screen (native nfs_widescreen_set_tachometer_offset). */
