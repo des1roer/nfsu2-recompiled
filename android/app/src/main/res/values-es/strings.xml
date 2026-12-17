@@ -282,4 +282,8 @@
     <string name="cheat_drift_multiplier_on">Multiplicador de derrape siempre X5: activado (toca para desactivar)</string>
     <string name="cheats_drift_multiplier_enabled">Multiplicador de derrape X5 activado</string>
     <string name="cheats_drift_multiplier_disabled">Multiplicador de derrape normal</string>
+    <string name="cheat_showcase_timer_off">Temporizador de sesión de fotos detenido: desactivado (toca para activar)</string>
+    <string name="cheat_showcase_timer_on">Temporizador de sesión de fotos detenido: activado (toca para desactivar)</string>
+    <string name="cheats_showcase_timer_enabled">Temporizador de sesión de fotos detenido</string>
+    <string name="cheats_showcase_timer_disabled">El temporizador de sesión de fotos vuelve a correr</string>
 </resources>

@@ -358,6 +358,8 @@ extern "C" JNIEXPORT void JNICALL Java_com_nfsu2_androidevolved_GameActivity_nat
 extern "C" JNIEXPORT void JNICALL Java_com_nfsu2_androidevolved_GameActivity_nativeAddCash(JNIEnv*,jclass,jint amount){queueGuestCash(int32_t(amount));}
 extern "C" JNIEXPORT void JNICALL Java_com_nfsu2_androidevolved_GameActivity_nativeSetMaxDriftMultiplier(JNIEnv*,jclass,jboolean enabled){setGuestMaxDriftMultiplier(enabled==JNI_TRUE);}
 extern "C" JNIEXPORT jboolean JNICALL Java_com_nfsu2_androidevolved_GameActivity_nativeMaxDriftMultiplier(JNIEnv*,jclass){return guestMaxDriftMultiplier()?JNI_TRUE:JNI_FALSE;}
+extern "C" JNIEXPORT void JNICALL Java_com_nfsu2_androidevolved_GameActivity_nativeSetFreezeShowcaseTimer(JNIEnv*,jclass,jboolean enabled){setGuestFreezeShowcaseTimer(enabled==JNI_TRUE);}
+extern "C" JNIEXPORT jboolean JNICALL Java_com_nfsu2_androidevolved_GameActivity_nativeFreezeShowcaseTimer(JNIEnv*,jclass){return guestFreezeShowcaseTimer()?JNI_TRUE:JNI_FALSE;}
 extern "C" JNIEXPORT void JNICALL Java_com_nfsu2_androidevolved_GameActivity_nativeActivateCheat(JNIEnv* env,jclass,jstring code){
     const char* text=env->GetStringUTFChars(code,nullptr);queueGuestCheat(text?text:"");env->ReleaseStringUTFChars(code,text);
 }

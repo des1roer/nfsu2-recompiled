@@ -13,6 +13,8 @@ void queueGuestCash(int32_t amount);
 void queueGuestCheat(const std::string& name);
 void setGuestMaxDriftMultiplier(bool enabled);
 bool guestMaxDriftMultiplier();
+void setGuestFreezeShowcaseTimer(bool enabled);
+bool guestFreezeShowcaseTimer();
 void clearGuestInput();
 bool guestDrivingControls();
 // A message for the player that does not stop the game (shown by GameActivity); empty when none.

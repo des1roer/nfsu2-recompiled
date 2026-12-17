@@ -179,6 +179,8 @@ public final class GameActivity extends NativeActivity {
     private static native void nativeAddCash(int amount);
     private static native void nativeSetMaxDriftMultiplier(boolean enabled);
     private static native boolean nativeMaxDriftMultiplier();
+    private static native void nativeSetFreezeShowcaseTimer(boolean enabled);
+    private static native boolean nativeFreezeShowcaseTimer();
     private static native void nativeActivateCheat(String code);
     private static native void nativeOnlineServer(String host);
     private static native void nativeGamepadConnected(boolean connected);
@@ -296,11 +298,14 @@ public final class GameActivity extends NativeActivity {
                 "tunejapantuning", "davidchoeart", "shinestreetbright", "wannacapone", "wantmyd3",
                 "yodogg", "goforoldspice", "gottaedge", "gottahavebk", "gotmycingular", "needmybestbuy"};
         final boolean driftOn = nativeMaxDriftMultiplier();
+        final boolean timerOn = nativeFreezeShowcaseTimer();
         final int drift = cashRes.length;
-        final int first = drift + 1;
+        final int timer = drift + 1;
+        final int first = timer + 1;
         String[] labels = new String[first + res.length + 1];
         for (int i = 0; i < cashRes.length; i++) labels[i] = getString(cashRes[i]);
         labels[drift] = getString(driftOn ? R.string.cheat_drift_multiplier_on : R.string.cheat_drift_multiplier_off);
+        labels[timer] = getString(timerOn ? R.string.cheat_showcase_timer_on : R.string.cheat_showcase_timer_off);
         for (int i = 0; i < res.length; i++) labels[first + i] = getString(res[i]);
         labels[labels.length - 1] = getString(R.string.cheats_custom_entry);
 
@@ -311,6 +316,7 @@ public final class GameActivity extends NativeActivity {
                 .setItems(labels, (dialog, which) -> {
                     if (which < cashAmounts.length) addCash(cashAmounts[which]);
                     else if (which == drift) setMaxDriftMultiplier(!driftOn);
+                    else if (which == timer) setFreezeShowcaseTimer(!timerOn);
                     else if (which < first + codes.length) activateCheat(codes[which - first]);
                     else showCustomCheatCode();
                 })
@@ -320,6 +326,10 @@ public final class GameActivity extends NativeActivity {
     private void setMaxDriftMultiplier(boolean enabled) {
         nativeSetMaxDriftMultiplier(enabled);
         Toast.makeText(this, enabled ? R.string.cheats_drift_multiplier_enabled : R.string.cheats_drift_multiplier_disabled, Toast.LENGTH_SHORT).show();
+    }
+    private void setFreezeShowcaseTimer(boolean enabled) {
+        nativeSetFreezeShowcaseTimer(enabled);
+        Toast.makeText(this, enabled ? R.string.cheats_showcase_timer_enabled : R.string.cheats_showcase_timer_disabled, Toast.LENGTH_SHORT).show();
     }
     private void activateCheat(String code) {
         nativeActivateCheat(code);

@@ -547,6 +547,41 @@ static void applyDriftMultiplier(){
         if(++writes<=3||!(writes&1023))NFS_RUNTIME_LOG(ANDROID_LOG_INFO,"NFSU2","Drift multiplier X%u -> X5 (racer %u, drift state %08x, %u so far)",multiplier,i,drift,writes);
     }
 }
+static uint32_t locateShowcaseTimer(){
+    static uint32_t found=0;static bool searched=false;
+    if(searched)return found;searched=true;
+    const unsigned char lead[]={0xa1},tail[]={0x89,0x44,0x24,0x04,0xd9,0x44,0x24,0x04,0xd8,0x1d};
+    const unsigned char* image=static_cast<const unsigned char*>(ptr(imageBase,imageSize));
+    const unsigned char* end=image+imageSize;
+    unsigned hits=0;uint32_t candidate=0;
+    for(const unsigned char* p=image;;){
+        p=static_cast<const unsigned char*>(memmem(p,size_t(end-p),tail,sizeof tail));
+        if(!p)break;
+        if(p-image>=5&&p[-5]==lead[0]){
+            uint32_t addr;std::memcpy(&addr,p-4,4);
+            if(addr>=imageBase+4&&addr+4<=imageBase+imageSize){candidate=addr-4;++hits;}
+        }
+        ++p;
+    }
+    if(hits==1)found=candidate;
+    NFS_RUNTIME_LOG(found?ANDROID_LOG_INFO:ANDROID_LOG_WARN,"NFSU2","Showcase timer %s%08x (%u matches)",found?"located at ":"not found in this SPEED2.EXE build; timer freeze cheat disabled (",found?found:0u,hits);
+    return found;
+}
+std::atomic<bool> freezeShowcaseTimer{false};
+static void applyShowcaseTimerFreeze(){
+    static uint32_t frozenEvent=0,frozenBits=0;
+    if(!freezeShowcaseTimer.load(std::memory_order_relaxed)){frozenEvent=0;return;}
+    uint32_t timer=locateShowcaseTimer();if(!timer||!memory->writable(timer,0x120))return;
+    uint32_t event=read32(timer+8);
+    if(!event||read32(timer+0x11c)!=1){frozenEvent=0;return;}
+    if(event!=frozenEvent){
+        float left;uint32_t bits=read32(timer+4);std::memcpy(&left,&bits,4);
+        if(!(left>=3.f))left=3.f;
+        std::memcpy(&frozenBits,&left,4);frozenEvent=event;
+        NFS_RUNTIME_LOG(ANDROID_LOG_INFO,"NFSU2","Showcase timer frozen at %.1f s (event %08x)",double(left),event);
+    }
+    write32(timer+4,frozenBits);
+}
 static void applyPendingCheatCodes(){
     std::vector<std::string> names;
     {std::lock_guard<std::mutex> lock(pendingCheatsMutex);names.swap(pendingCheats);}
@@ -1587,6 +1622,11 @@ void setGuestMaxDriftMultiplier(bool enabled){
     NFS_RUNTIME_LOG(ANDROID_LOG_INFO,"NFSU2","Drift multiplier cheat %s",enabled?"on":"off");
 }
 bool guestMaxDriftMultiplier(){return maxDriftMultiplier.load(std::memory_order_relaxed);}
+void setGuestFreezeShowcaseTimer(bool enabled){
+    freezeShowcaseTimer.store(enabled,std::memory_order_relaxed);
+    NFS_RUNTIME_LOG(ANDROID_LOG_INFO,"NFSU2","Showcase timer freeze cheat %s",enabled?"on":"off");
+}
+bool guestFreezeShowcaseTimer(){return freezeShowcaseTimer.load(std::memory_order_relaxed);}
 void queueGuestCheat(const std::string& name){std::lock_guard<std::mutex> lock(pendingCheatsMutex);pendingCheats.push_back(name);}
 void clearGuestInput(){std::lock_guard<std::mutex> lock(inputMutex);for(unsigned scan=0;scan<256;++scan)if(inputKeys[scan]){recordInputKey(scan,false);enqueueGuestKey(scan,false);}inputKeys.fill(0);inputMouseButtons.fill(0);inputMouseX=inputMouseY=inputMouseZ=0;}
 void setGuestPointer(float x,float y,int phase){

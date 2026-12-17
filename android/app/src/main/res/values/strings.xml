@@ -282,4 +282,8 @@
     <string name="cheat_drift_multiplier_on">Drift multiplier always X5: on (tap to turn off)</string>
     <string name="cheats_drift_multiplier_enabled">Drift multiplier X5 is on</string>
     <string name="cheats_drift_multiplier_disabled">Drift multiplier back to normal</string>
+    <string name="cheat_showcase_timer_off">Photo shoot timer stopped: off (tap to turn on)</string>
+    <string name="cheat_showcase_timer_on">Photo shoot timer stopped: on (tap to turn off)</string>
+    <string name="cheats_showcase_timer_enabled">Photo shoot timer stopped</string>
+    <string name="cheats_showcase_timer_disabled">Photo shoot timer runs again</string>
 </resources>

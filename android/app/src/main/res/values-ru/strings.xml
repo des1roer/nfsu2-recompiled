@@ -282,4 +282,8 @@
     <string name="cheat_drift_multiplier_on">Множитель дрифта всегда X5: вкл (нажмите, чтобы выключить)</string>
     <string name="cheats_drift_multiplier_enabled">Множитель дрифта X5 включён</string>
     <string name="cheats_drift_multiplier_disabled">Множитель дрифта снова обычный</string>
+    <string name="cheat_showcase_timer_off">Таймер фотосессии стоит: выкл (нажмите, чтобы включить)</string>
+    <string name="cheat_showcase_timer_on">Таймер фотосессии стоит: вкл (нажмите, чтобы выключить)</string>
+    <string name="cheats_showcase_timer_enabled">Таймер фотосессии остановлен</string>
+    <string name="cheats_showcase_timer_disabled">Таймер фотосессии снова идёт</string>
 </resources>
