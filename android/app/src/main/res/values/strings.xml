@@ -84,7 +84,9 @@
 
     <string name="report_preparing">Preparing the log…</string>
     <string name="report_title">Report on GitHub</string>
-    <string name="report_saved_message">The full log was saved to:\n%1$s\n\nGitHub will open with a pre-filled technical summary. Describe what happened and, if possible, attach that ZIP (GitHub cannot attach it automatically).</string>
+    <string name="report_github_message">GitHub will open with the game\'s error lines already written. Just describe what happened and press the submit button; nothing needs to be attached.\n\nThe text will be public: it includes your phone model and the game log. A longer log is copied to the clipboard in case you are asked for it: just paste it into a comment.</string>
+    <string name="save_zip">Save ZIP</string>
+    <string name="report_zip_saved">Saved to: %1$s</string>
     <string name="open_github">Open GitHub</string>
     <string name="report_prepare_failed">Could not prepare the log: %1$s</string>
     <string name="browser_missing">No browser is available to open %1$s</string>
@@ -263,10 +265,11 @@
     <string name="issue_what_happened">### What happened</string>
     <string name="issue_steps_to_reproduce">### Steps to reproduce</string>
     <string name="issue_device">### Device</string>
-    <string name="issue_full_log">### Full log\nSaved on the phone at **%1$s**. If possible, attach it here: drag it in or tap “Paste, drop, or click to add files”.</string>
     <string name="issue_technical_summary">### Technical summary</string>
     <string name="issue_last_frame">Last frame: %1$s</string>
     <string name="issue_last_game_lines">--- last game lines ---</string>
+    <string name="issue_no_error_lines">(no error lines)</string>
+    <string name="issue_previous_session">(Log of an earlier session: %1$s)</string>
     <string name="gpu_advice_adreno_turnip">Recommended for your Snapdragon: Turnip (Mesa) for Adreno 6xx/7xx if the system driver is slow or shows graphics glitches. PanVK does not work on Adreno.</string>
     <string name="gpu_advice_adreno_system">Recommended: the system driver. Turnip on this Adreno is experimental.</string>
     <string name="gpu_advice_mali_valhall">Recommended for your Mali GPU: PanVK (Mesa) if the system driver is slow or shows graphics glitches. Turnip does not work on Mali.</string>

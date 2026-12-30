@@ -591,27 +591,44 @@ public final class LauncherActivity extends Activity {
     }
 
     /**
-     * Builds the report ZIP, saves it to Download/NFSU2 and opens a pre-filled GitHub issue. GitHub
-     * cannot take an attachment through the link, so the issue already carries a technical summary
-     * and the player is told where the ZIP is to attach it.
+     * Opens a GitHub issue with the error lines of the last session already written: most players
+     * cannot attach a file. The longer log is left on the clipboard, and the full ZIP can still be
+     * saved when a developer asks for it.
      */
     private void prepareReport(String crash) {
         status.setText(R.string.report_preparing);
         worker.execute(() -> {
             try {
-                File report = Diagnostics.createReport(this);
-                String location = Diagnostics.saveToDownloads(this, report);
-                Uri issue = Diagnostics.issueUri(this, crash, location);
+                Diagnostics.Issue issue = Diagnostics.issue(this, crash);
                 main.post(() -> {
                     refresh();
+                    if (isFinishing() || isDestroyed()) return;
                     new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
                             .setTitle(R.string.report_title)
-                            .setMessage(getString(R.string.report_saved_message, location))
-                            .setPositiveButton(R.string.open_github, (dialog, which) -> openUrl(issue))
+                            .setMessage(R.string.report_github_message)
+                            .setPositiveButton(R.string.open_github, (dialog, which) -> {
+                                try {
+                                    ((android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(
+                                            android.content.ClipData.newPlainText("log", issue.log));
+                                } catch (RuntimeException ignored) { }  // only a convenience
+                                openUrl(issue.uri);
+                            })
+                            .setNeutralButton(R.string.save_zip, (dialog, which) -> saveReportZip())
                             .setNegativeButton(R.string.common_cancel, null).show();
                 });
             } catch (Exception error) {
                 main.post(() -> { refresh(); message(getString(R.string.report_problem), getString(R.string.report_prepare_failed, error.getMessage())); });
+            }
+        });
+    }
+
+    private void saveReportZip() {
+        worker.execute(() -> {
+            try {
+                String location = Diagnostics.saveToDownloads(this, Diagnostics.createReport(this));
+                main.post(() -> message(getString(R.string.save_zip), getString(R.string.report_zip_saved, location)));
+            } catch (Exception error) {
+                main.post(() -> message(getString(R.string.report_problem), getString(R.string.report_prepare_failed, error.getMessage())));
             }
         });
     }

@@ -4,12 +4,12 @@
 
 ### Android downloads / Descargas Android
 
-[Underground 2 v0.14.9](https://github.com/codepdbh/nfsu2-recompiled/releases/tag/v0.14.9)
+[Underground 2: latest version](https://github.com/codepdbh/nfsu2-recompiled/releases/latest)
 
 | APK | Architecture |
 |---|---|
-| [ARM64 / 64 bits](https://github.com/codepdbh/nfsu2-recompiled/releases/download/v0.14.9/NFSU2-AndroidEvolved-v0.14.9-arm64.apk) | arm64-v8a, рекомендуется |
-| [ARMv7 / 32 bits](https://github.com/codepdbh/nfsu2-recompiled/releases/download/v0.14.9/NFSU2-AndroidEvolved-v0.14.9-armeabi-v7a.apk) | armeabi-v7a; требуется Android с поддержкой 32-битных приложений |
+| [ARM64 / 64 bits](https://github.com/codepdbh/nfsu2-recompiled/releases/latest) | arm64-v8a, рекомендуется |
+| [ARMv7 / 32 bits](https://github.com/codepdbh/nfsu2-recompiled/releases/latest) | armeabi-v7a; требуется Android с поддержкой 32-битных приложений |
 
 Android 10+ и Vulkan 1.1+. Оба APK используют один и тот же пакет и ключ подписи;
 устанавливайте архитектуру, поддерживаемую вашим устройством. Требуются оригинальные файлы игры.
@@ -218,6 +218,19 @@ scripts/run.sh [--fullscreen]
 - [Тестирование меню и профилей сохранений](docs/ANDROID_MENU_PROFILE_TEST.md)
 
 ---
+
+## Как установить моды
+
+1. **Один раз откройте лаунчер.** Он создаст во внутренней памяти папку `nfsu2/mods` с файлом `LEEME.txt` («прочти меня»).
+2. **Распакуйте мод** (`.zip`, `.rar` или `.7z`). Игра не читает архивы.
+3. **Скопируйте папку мода в `nfsu2/mods`.** Внутри должны быть те же папки, что и у игры, например `nfsu2/mods/MyMod/CARS/...` или `nfsu2/mods/MyMod/GLOBAL/...`.
+4. **Откройте лаунчер.** На главном экране видно, какие моды загрузятся. Запустите игру.
+
+- **Чтобы убрать мод**, удалите его папку. Чтобы играть совсем без модов, выключите их в настройках лаунчера. Оригинальные файлы игры не меняются.
+- **Если у мода есть установщик или он ставится программой для ПК**, сначала установите его в копию игры на компьютере. Потом скопируйте изменённые файлы в `nfsu2/mods/MyMod`, сохранив их папки.
+- **Если в двух модах есть один и тот же файл**, используется только один: последний по алфавиту. Чтобы выбрать, начните имена с `01_`, `02_`... Изменения модов не объединяются.
+- **Работают моды данных**: машины, текстуры, винилы, трассы, языки. Моды, которым нужен `.asi`, `.dll` или изменённый `SPEED2.EXE` (например, Unlimiter или плагины ASI Loader), **не работают**.
+- **Если игра вылетает с модом**, выключите моды и попробуйте ещё раз, прежде чем сообщать о проблеме.
 
 ## Патчи, применённые к pcrecomp
 

@@ -84,7 +84,9 @@
 
     <string name="report_preparing">Подготавливаем журнал…</string>
     <string name="report_title">Сообщить на GitHub</string>
-    <string name="report_saved_message">Полный журнал сохранён здесь:\n%1$s\n\nОткроется GitHub с уже заполненной технической сводкой. Опишите, что произошло, и по возможности приложите этот ZIP (GitHub не позволяет прикрепить его автоматически).</string>
+    <string name="report_github_message">Откроется GitHub с уже вписанными строками ошибок игры. Останется рассказать, что произошло, и нажать кнопку отправки; прикладывать ничего не нужно.\n\nТекст будет публичным: в нём модель вашего телефона и журнал игры. Более длинный журнал скопирован в буфер обмена на случай, если его попросят: достаточно вставить его в комментарий.</string>
+    <string name="save_zip">Сохранить ZIP</string>
+    <string name="report_zip_saved">Сохранено: %1$s</string>
     <string name="open_github">Открыть GitHub</string>
     <string name="report_prepare_failed">Не удалось подготовить журнал: %1$s</string>
     <string name="browser_missing">Нет браузера, чтобы открыть %1$s</string>
@@ -263,10 +265,11 @@
     <string name="issue_what_happened">### Что произошло</string>
     <string name="issue_steps_to_reproduce">### Как воспроизвести</string>
     <string name="issue_device">### Устройство</string>
-    <string name="issue_full_log">### Полный журнал\nСохранён на телефоне в **%1$s**. Если возможно, прикрепите его здесь: перетащите файл или нажмите “Paste, drop, or click to add files”.</string>
     <string name="issue_technical_summary">### Техническая сводка</string>
     <string name="issue_last_frame">Последний кадр: %1$s</string>
     <string name="issue_last_game_lines">--- последние строки журнала игры ---</string>
+    <string name="issue_no_error_lines">(нет строк с ошибками)</string>
+    <string name="issue_previous_session">(Журнал одной из прошлых сессий: %1$s)</string>
     <string name="gpu_advice_adreno_turnip">Для вашего Snapdragon: Turnip (Mesa) для Adreno 6xx/7xx, если системный драйвер тормозит или даёт артефакты. PanVK на Adreno не работает.</string>
     <string name="gpu_advice_adreno_system">Рекомендуется системный драйвер. Turnip на этой Adreno экспериментальный.</string>
     <string name="gpu_advice_mali_valhall">Для вашего GPU Mali: PanVK (Mesa), если системный драйвер тормозит или даёт артефакты. Turnip на Mali не работает.</string>
